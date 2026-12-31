@@ -1,13 +1,18 @@
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/wide-light.png">
-  <img alt="Binarius CLI · Run Binarius from your terminal." src="docs/assets/wide-dark.png" width="100%">
-</picture>
+<p align="center"><img src="docs/assets/cover.svg" width="100%" alt="Binarius CLI v1"></p>
 
-# Binarius CLI · C++17 clients for Linux and Windows x64
+<p align="center">
+  <a href="https://github.com/LastRemix/binarius-cli/releases/tag/v1"><img height="28" alt="Release v1" src="docs/assets/badge-v1.svg"></a>
+  <a href="https://github.com/LastRemix/binarius-cli/releases/download/v1/binarius-cli-v1-linux-x86_64.tar.gz"><img height="28" alt="Linux x64" src="docs/assets/badge-linux.svg"></a>
+  <a href="#build-and-test"><img height="28" alt="C++ 17" src="docs/assets/badge-cpp.svg"></a>
+  <a href="https://github.com/LastRemix/binarius-cli/releases/download/v1/binarius-cli-v1-windows-x64.zip"><img height="28" alt="Windows x64" src="docs/assets/badge-windows.svg"></a>
+  <a href="LICENSE"><img height="28" alt="License MIT" src="docs/assets/badge-mit.svg"></a>
+</p>
+
+# Binarius CLI · Linux & Windows x64
 
 Two MIT clients for [Binarius Inferer](https://github.com/lastremix/binarius). `binarius` runs the engine from your terminal. `binarius-inferer` checks GGUF or `.binarius` headers and starts the local server. The engine is separate. Windows x64 clients were tested under Wine.
 
-[Download clients / Descargar clientes](https://github.com/lastremix/binarius-cli/releases) · [Examples / Ejemplos](#ejemplos-de-terminal--terminal-examples)
+[Examples / Ejemplos](#ejemplos-de-terminal--terminal-examples)
 
 [Español](#español) · [English](#english)
 
