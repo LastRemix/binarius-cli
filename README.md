@@ -1,0 +1,102 @@
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/wide-light.png">
+  <img alt="Binarius CLI · Run Binarius from your terminal." src="docs/assets/wide-dark.png" width="100%">
+</picture>
+
+# Binarius CLI · C++17 clients for Linux and Windows x64
+
+Two MIT clients for [Binarius Inferer](https://github.com/lastremix/binarius). `binarius` runs the engine from your terminal. `binarius-inferer` checks GGUF or `.binarius` headers and starts the local server. The engine is separate. Windows x64 clients were tested under Wine.
+
+[Download clients / Descargar clientes](https://github.com/lastremix/binarius-cli/releases) · [Examples / Ejemplos](#ejemplos-de-terminal--terminal-examples)
+
+[Español](#español) · [English](#english)
+
+## Español
+
+Incluyo dos clientes MIT en C++17. `binarius` ejecuta el motor desde la terminal. `binarius-inferer` comprueba la cabecera de archivos GGUF o `.binarius` e inicia el servidor local. Probé los clientes de Windows x64 bajo Wine.
+
+**Paquetes precompilados.** Para ver la ayuda sin compilar, extraé el paquete en una carpeta vacía y ejecutá desde esa carpeta `./bin/binarius-inferer --help` en Linux o `.\bin\binarius-inferer.exe --help` en Windows. Sustituí `local/bin` por `bin` en los ejemplos de uso. El motor se obtiene por separado y va en esa misma carpeta de ejecutables.
+
+**Desde fuentes.** Para compilar los dos clientes MIT necesitás CMake 3.16 o posterior y un compilador de C++17. Obtené el motor por separado bajo sus condiciones. Instalá las herramientas compatibles junto a los clientes, en `local/bin` si usás los ejemplos de abajo.
+
+### Compilación y pruebas
+
+En Linux usá una terminal desde la raíz del proyecto.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build build
+(cd build && ctest --output-on-failure)
+cmake --install build --prefix "$PWD/local"
+```
+
+En Windows usá PowerShell con las herramientas de C++ de Visual Studio y el generador de Visual Studio predeterminado.
+
+```powershell
+cmake -S . -B build-win -A x64 -DBUILD_TESTING=ON
+cmake --build build-win --config Release
+Push-Location build-win
+ctest -C Release --output-on-failure
+Pop-Location
+cmake --install build-win --config Release --prefix "$PWD/local"
+```
+
+Con MinGW-w64 x64, poné el compilador y sus bibliotecas de ejecución en `PATH`. En una carpeta de compilación nueva reemplazá `-A x64` por `-G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release`. CMake agrega `-municode` al enlazar.
+
+Las pruebas opcionales usan Python 3.7 o posterior y archivos de ejemplo. En Windows x64 usá Python 3.8 o posterior y una carpeta temporal que admita enlaces físicos, por ejemplo en NTFS. El auxiliar de prueba se compila aparte y queda fuera de la instalación. Para compilar sin Python, elegí `-DBUILD_TESTING=OFF` y omití el paso de CTest.
+
+### Uso
+
+| Cliente | Comportamiento |
+|---|---|
+| `binarius` | Pasa los argumentos a `binarius-core`. |
+| `binarius-inferer native` | Comprueba la extensión y la firma de un archivo `.binarius` y pasa la ruta absoluta y las opciones a `binarius-serve`. |
+| `binarius-inferer translate` | Comprueba la extensión y la firma de un archivo `.gguf` y lo abre de la misma manera. En modelos partidos usá la primera parte. |
+| `binarius-inferer convert` | Requiere `binarius-convert`, una herramienta local opcional que no se incluye en esta entrega. Acepta un GGUF, un destino `.binarius` y, opcionalmente, `--plan` o `--verify`. |
+
+En Windows todos los ejecutables llevan `.exe`. Los clientes abren el programa vecino sin intérprete de comandos. Conservan la entrada, la salida y los errores estándar. Si falta el programa, falla el inicio o se rechaza la entrada, el cliente devuelve 2. Una vez iniciado, rige el código de salida del programa. En Windows el cliente espera hasta que termine. El servidor queda en primer plano. Elegí una sola de las dos últimas órdenes por puerto.
+
+### Ejemplos de terminal / Terminal examples
+
+Linux
+
+```sh
+local/bin/binarius-inferer --help
+local/bin/binarius modelo.binarius --prompt "Hola"
+local/bin/binarius-inferer native modelo.binarius --host 127.0.0.1 --port 8080
+local/bin/binarius-inferer translate modelo.gguf --host 127.0.0.1 --port 8080
+```
+
+Windows x64 (PowerShell)
+
+```powershell
+.\local\bin\binarius-inferer.exe --help
+.\local\bin\binarius.exe "mi modelo.binarius" --prompt "Hola"
+.\local\bin\binarius-inferer.exe native "mi modelo.binarius" --host 127.0.0.1 --port 8080
+.\local\bin\binarius-inferer.exe translate "mi modelo.gguf" --host 127.0.0.1 --port 8080
+```
+
+## English
+
+**Prebuilt packages.** To view help without building, extract the package into an empty directory. From there run `./bin/binarius-inferer --help` on Linux or `.\bin\binarius-inferer.exe --help` on Windows. Use `bin` in place of `local/bin` in the usage examples. Place the separately obtained engine in the same directory as the clients.
+
+**From source.** Building the two MIT clients requires CMake 3.16 or later and a C++17 compiler. Obtain the engine separately under its own terms. Install compatible companion tools next to the clients, in `local/bin` for the examples above.
+
+### Build and test
+
+Run the [build commands](#compilación-y-pruebas) from the project root. Use a terminal on Linux or PowerShell with Visual Studio C++ tools and the default Visual Studio generator on Windows.
+
+For x64 MinGW-w64, put the compiler and its runtime libraries on `PATH`. Use a fresh build directory and replace `-A x64` with `-G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release`. CMake adds `-municode` when linking.
+
+Optional tests use Python 3.7 or later and sample files. On Windows x64, use Python 3.8 or later and a temporary directory that supports hard links, such as one on NTFS. The test helper is built separately and excluded from installation. To build without Python, use `-DBUILD_TESTING=OFF` and skip CTest.
+
+### Usage
+
+| Client | Behavior |
+|---|---|
+| `binarius` | Forwards arguments to `binarius-core`. |
+| `binarius-inferer native` | Checks the extension and signature of a `.binarius` file and forwards its absolute path and options to `binarius-serve`. |
+| `binarius-inferer translate` | Checks the extension and signature of a `.gguf` file and opens it the same way. For split models, use the first part. |
+| `binarius-inferer convert` | Requires the optional local tool `binarius-convert`, which is absent from this release. Accepts a GGUF file, a `.binarius` destination and an optional `--plan` or `--verify` flag. |
+
+All Windows executable names end in `.exe`. The clients start the companion directly without a shell and preserve standard input, output and error streams. A missing companion, launch failure or rejected input returns 2. Once the companion starts, its exit code applies. On Windows the client waits for it to finish. The server runs in the foreground. In the [terminal examples](#ejemplos-de-terminal--terminal-examples), run only one of the last two commands per port.
