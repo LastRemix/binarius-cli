@@ -31,6 +31,14 @@ binarius help run
 
 [Chat](docs/chat.md) · [Modelfile](docs/store.md) · [Pull & push](docs/registry.md) · [Flow, Remix, Looped, Uncensor, Constellation, Ressonance, Nitro](docs/commands.md#servidores-y-modos)
 
+## [Engine usage plans / Planes de uso del motor](https://binarius.ai/#plans)
+
+- **[FREE · $0](https://binarius.ai/#getbin)** — Noncommercial personal, educational and research use. Businesses may evaluate the engine internally outside production, without providing services to third parties. Uso personal, educativo y de investigación sin fines comerciales. Las empresas pueden evaluarlo internamente sin usarlo en producción ni prestar servicios a terceros.
+- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Monthly contributions are voluntary. You keep the same permissions and features as Free. Technical support is not guaranteed. El aporte mensual es voluntario. Conservás los mismos permisos y funciones que en Free, sin garantía de soporte técnico.
+- **[ENTERPRISE · Contact us / Contactanos](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — A separate agreement is required before using the engine in commercial production or providing services to third parties. Necesitás un acuerdo previo y separado para usar el motor en producción comercial o prestar servicios a terceros.
+
+The standalone CLI remains MIT licensed. La CLI independiente conserva la licencia MIT.
+
 ## Linux x86-64 · Install / Instalación
 
 **Inferer v1.** The engine installer targets the original bundle. Download it directly from binarius.ai. For the new commands use the CLI 1.1 archive above.
