@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include <cerrno>
+#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -64,7 +65,6 @@ bool same_file(const fs::path& first, const fs::path& second) {
            a.nFileIndexHigh == b.nFileIndexHigh && a.nFileIndexLow == b.nFileIndexLow;
 }
 
-#ifdef MODE_LAUNCHER
 // Quote arguments for the Windows CRT. Only backslashes preceding a quote
 // (including the closing delimiter) need doubling.
 void append_argument(std::wstring& line, std::wstring_view value) {
@@ -87,14 +87,8 @@ void append_argument(std::wstring& line, std::wstring_view value) {
     line.append(2 * slashes, L'\\');
     line += L'"';
 }
-#endif
 
-[[noreturn]] void start(const char* name, std::wstring line) {
-    const auto self = executable_path();
-    const auto target = self.parent_path() / (std::string(name) + ".exe");
-    if (!fs::is_regular_file(target) || same_file(self, target))
-        throw std::runtime_error(std::string(name) + " is unavailable in this installation");
-
+[[noreturn]] void launch(const fs::path& target, std::wstring line) {
     STARTUPINFOW startup{};
     startup.cb = sizeof(startup);
     startup.dwFlags = STARTF_USESTDHANDLES;
@@ -114,6 +108,15 @@ void append_argument(std::wstring& line, std::wstring_view value) {
     if (!ok) win_error(waited ? "GetExitCodeProcess" : "WaitForSingleObject", error);
     ExitProcess(code);
 }
+
+[[noreturn]] void start(const char* name, std::wstring line) {
+    const auto self = executable_path();
+    const auto target = self.parent_path() / (std::string(name) + ".exe");
+    if (!fs::is_regular_file(target) || same_file(self, target))
+        throw std::runtime_error(std::string(name) + " is unavailable in this installation");
+
+    launch(target, std::move(line));
+}
 #else
 [[noreturn]] void start(const char* name, char** args) {
     const auto self = fs::read_symlink("/proc/self/exe");
@@ -127,7 +130,76 @@ void append_argument(std::wstring& line, std::wstring_view value) {
 }
 #endif
 
-#ifdef MODE_LAUNCHER
+#ifndef MODE_LAUNCHER
+bool is_command(View arg) {
+    constexpr View names[] = {
+        CLI_TEXT("run"), CLI_TEXT("show"), CLI_TEXT("create"), CLI_TEXT("stop"),
+        CLI_TEXT("serve"), CLI_TEXT("start"), CLI_TEXT("ps"), CLI_TEXT("pull"),
+        CLI_TEXT("push"), CLI_TEXT("rm"), CLI_TEXT("cp"), CLI_TEXT("list"), CLI_TEXT("ls"),
+        CLI_TEXT("catalog"), CLI_TEXT("fetch"), CLI_TEXT("completion"), CLI_TEXT("help"),
+        CLI_TEXT("--help"), CLI_TEXT("-h"), CLI_TEXT("-v"), CLI_TEXT("--version"),
+        CLI_TEXT("flow"), CLI_TEXT("remix"), CLI_TEXT("nitro"), CLI_TEXT("volt"),
+        CLI_TEXT("uncensor"), CLI_TEXT("abliterate"), CLI_TEXT("constellation"),
+        CLI_TEXT("ressonance"), CLI_TEXT("looped"), CLI_TEXT("native"),
+        CLI_TEXT("translate"), CLI_TEXT("convert"), CLI_TEXT("perplexity")
+    };
+    for (auto name : names) if (arg == name) return true;
+    return false;
+}
+
+[[noreturn]] void console(int argc, fs::path::value_type** argv) {
+#ifdef _WIN32
+    const auto folder = executable_path().parent_path();
+#else
+    const auto folder = fs::read_symlink("/proc/self/exe").parent_path();
+#endif
+    const auto script = folder / "binarius_cli" / "__main__.py";
+    if (!fs::is_regular_file(script))
+        throw std::runtime_error("missing binarius_cli directory beside the executable");
+    std::vector<Argument> args{CLI_TEXT("-I"), CLI_TEXT("-B"), CLI_TEXT("-X"),
+                               CLI_TEXT("utf8"), script.native()};
+    for (int i=1; i<argc; ++i) args.emplace_back(argv[i]);
+#ifdef _WIN32
+    fs::path python;
+    if (const auto* override_path = _wgetenv(L"BINARIUS_PYTHON")) {
+        python = override_path;
+    } else if (const auto* env = _wgetenv(L"PATH")) {
+        // Search absolute PATH entries only. Never search the working directory.
+        std::wstring paths(env);
+        size_t pos = 0;
+        while (pos < paths.size()) {
+            auto end = paths.find(L';', pos);
+            auto part = paths.substr(pos, end - pos);
+            if (part.size() >= 2 && part.front() == L'"' && part.back() == L'"')
+                part = part.substr(1, part.size() - 2);
+            auto candidate = fs::path(part) / L"python.exe";
+            if (candidate.is_absolute() && fs::is_regular_file(candidate)) {
+                python = candidate;
+                break;
+            }
+            if (end == paths.npos) break;
+            pos = end + 1;
+        }
+    }
+    if (!python.is_absolute() || !fs::is_regular_file(python) || same_file(executable_path(), python))
+        throw std::runtime_error("set BINARIUS_PYTHON to the full path of python.exe (3.10+)");
+    std::wstring line = L"\"" + python.native() + L"\"";
+    for (const auto& arg : args) append_argument(line, arg);
+    launch(python, std::move(line));
+#else
+    auto python = std::getenv("BINARIUS_PYTHON");
+    if (python && (!fs::path(python).is_absolute() ||
+                   fs::equivalent(python, fs::read_symlink("/proc/self/exe"))))
+        throw std::runtime_error("set BINARIUS_PYTHON to the full path of Python 3.10+");
+    std::string name = python ? python : "python3";
+    std::vector<char*> values{name.data()};
+    for (auto& arg : args) values.push_back(arg.data());
+    values.push_back(nullptr);
+    ::execvp(name.c_str(), values.data());
+    throw std::runtime_error("cannot start Python 3.10+ (set BINARIUS_PYTHON)");
+#endif
+}
+#else
 constexpr auto usage =
     "Usage:\n"
     "  binarius-inferer native MODEL.binarius [server options...]\n"
@@ -199,7 +271,7 @@ int main(int argc, char** argv) try {
     std::cerr << usage;
     return 2;
 #else
-    (void)argc;
+    if (argc == 1 || is_command(argv[1])) console(argc, argv);
 #ifdef _WIN32
     // No argument changes here. Pass the original UTF-16 line, including argv[0].
     (void)argv;
