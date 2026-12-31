@@ -8,6 +8,21 @@
   <a href="LICENSE"><img height="28" alt="License MIT" src="docs/assets/badge-mit.svg"></a>
 </p>
 
+<p align="center"><a href="https://github.com/LastRemix/binarius-cli"><strong>★ Star this CLI / Dejá una estrella</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Join Discord / Sumate a Discord</a></p>
+
+<p align="center">
+<a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
+<a href="#looped"><img src="docs/assets/features/looped.svg" width="100%" alt="Looped"></a>
+<a href="#remix"><img src="docs/assets/features/remix.svg" width="100%" alt="Remix"></a>
+<a href="#uncensor"><img src="docs/assets/features/uncensor.svg" width="100%" alt="Uncensor"></a>
+<a href="#translate"><img src="docs/assets/features/translate.svg" width="100%" alt="Translate"></a>
+<a href="#flow"><img src="docs/assets/features/flow.svg" width="100%" alt="Flow"></a>
+<a href="#constellation"><img src="docs/assets/features/constellation.svg" width="100%" alt="Constellation"></a>
+<a href="#ressonance"><img src="docs/assets/features/ressonance.svg" width="100%" alt="Ressonance"></a>
+<a href="#nitro"><img src="docs/assets/features/nitro.svg" width="100%" alt="Nitro"></a>
+<a href="#self-destruct"><img src="docs/assets/features/self-destruct.svg" width="100%" alt="Self-destruct"></a>
+</p>
+
 # Binarius CLI · Linux & Windows x64
 
 Two MIT clients for [Binarius Inferer](https://github.com/lastremix/binarius). `binarius` runs the engine from your terminal. `binarius-inferer` checks GGUF or `.binarius` headers and starts the local server. The engine is separate. Windows x64 clients were tested under Wine.
@@ -248,3 +263,91 @@ Optional tests use Python 3.10 or later and sample files. On Windows x64, use Py
 | `binarius-inferer convert` | Requires the optional local tool `binarius-convert`, which is absent from this release. Accepts a GGUF file, a `.binarius` destination and an optional `--plan` or `--verify` flag. |
 
 All Windows executable names end in `.exe`. The clients start the companion directly without a shell and preserve standard input, output and error streams. A missing companion, launch failure or rejected input returns 2. Once the companion starts, its exit code applies. On Windows the client waits for it to finish. The server runs in the foreground. In the [terminal examples](#ejemplos-de-terminal--terminal-examples), run only one of the last two commands per port.
+
+## Inside Binarius / Funciones de Binarius
+
+Feature preview. Commands require a compatible build and local files. The stable installer may not include every mode.
+
+Vista previa. Los comandos requieren una versión compatible y archivos locales. El instalador estable puede no incluir todos los modos.
+
+Set `BINARIUS_COORDINATOR_KEY` in your environment for Remix and the Linux coordinators. Remix only connects to `127.0.0.1`, by default on `127.0.0.1:8181`.
+
+Definí `BINARIUS_COORDINATOR_KEY` en el entorno para Remix y los coordinadores de Linux. Remix solo se conecta a `127.0.0.1` y usa `127.0.0.1:8181` por defecto.
+
+### Infinity
+
+Desktop preview. Start a task in chat, follow its plan and review the result. Resume where you left off.
+
+Adelanto de Desktop. Iniciá una tarea desde el chat, seguí el plan, revisá el resultado y retomá el trabajo.
+
+### Looped
+
+Repeat a range of layers on a compatible model.
+
+Repetí un rango de capas en un modelo compatible.
+
+`binarius looped glm-5090 1:3:2`
+
+### Remix
+
+Let the router choose a model for your message.
+
+Dejá que el enrutador elija un modelo para tu mensaje.
+
+`binarius remix "Hello" --route`
+
+### Uncensor
+
+Apply a compatible direction file when serving a model.
+
+Aplicá un archivo de dirección compatible al servir el modelo.
+
+`binarius uncensor demo direction.bin`
+
+### Translate
+
+Serve a GGUF file directly with the local engine.
+
+Serví un archivo GGUF directamente con el motor local.
+
+`binarius translate model.gguf`
+
+### Flow
+
+Load weights on demand with a Flow-enabled server. Experimental.
+
+Cargá pesos bajo demanda con un servidor compatible con Flow. Experimental.
+
+`binarius flow hf://owner/repo/model.gguf`
+
+### Constellation
+
+Coordinate inference across machines.
+
+Coordiná la inferencia entre equipos.
+
+`binarius constellation constellation.json`
+
+### Ressonance
+
+Coordinate multiple inference servers. Experimental.
+
+Coordiná varios servidores de inferencia. Experimental.
+
+`binarius ressonance ressonance.json`
+
+### Nitro
+
+Use a compatible draft model for speculative decoding.
+
+Usá un modelo borrador compatible para la decodificación especulativa.
+
+`binarius nitro qwen4 draft.gguf --nitro 4`
+
+### Self-destruct
+
+CLI 1.2 preview. Inspect the alias registry and count without deleting anything.
+
+Adelanto de la CLI 1.2. Consultá la base de alias y la cantidad de registros sin borrar nada.
+
+`binarius self-destruct --dry-run`
