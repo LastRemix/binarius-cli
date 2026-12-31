@@ -18,7 +18,25 @@ Two MIT clients for [Binarius Inferer](https://github.com/lastremix/binarius). `
 
 ## Engine speed · Velocidad del motor · Qwen4-35B-A3B
 
-Mean of two runs per workload on one RTX 5090, 14 Dec 2026. Different model packages. Pre-release engine. Media de dos corridas por carga en una RTX 5090, 14/12/2026. Paquetes distintos. Motor previo al lanzamiento. [Compare runs · Comparar corridas](https://binarius.ai/benchmarks/)
+<details open>
+<summary>2026-12-19 · 200 JSON objects / 200 objetos JSON · Two experimental Binarius builds / Dos versiones experimentales de Binarius</summary>
+
+[![Binarius 896.3 · Control 715.8 tok/s](docs/assets/json-19.svg)](https://binarius.ai/benchmarks/?set=19&workload=struct)
+
+Binarius 896.3 · Control 715.8 tok/s · [View both runs / Ver ambas corridas](https://binarius.ai/benchmarks/?set=19&workload=struct)
+
+</details>
+
+<details>
+<summary>2026-12-20 · 200 JSON objects / 200 objetos JSON · Binarius vs Basalt 0.8.0 · Different packages / Binarius frente a Basalt 0.8.0 · Paquetes distintos</summary>
+
+[![Binarius 1393.8 · Basalt 1319.3 tok/s](docs/assets/json-20.svg)](https://binarius.ai/benchmarks/?set=20&workload=struct)
+
+Binarius 1393.8 · Basalt 1319.3 tok/s · [View both runs / Ver ambas corridas](https://binarius.ai/benchmarks/?set=20&workload=struct)
+
+</details>
+
+Mean of two runs per workload on one RTX 5090, 14 Dec 2026. Different model packages. Pre-release engine. Media de dos corridas por carga en una RTX 5090, 14/12/2026. Paquetes distintos. Motor previo al lanzamiento. [Compare runs · Comparar corridas](https://binarius.ai/benchmarks/?set=14)
 
 <details>
 <summary>Conversation / Conversación · 1200 tokens</summary>
@@ -29,7 +47,7 @@ Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
 
 </details>
 
-<details open>
+<details>
 <summary>Structured output / Salida estructurada · 8192 tokens</summary>
 
 [![Structured output / Salida estructurada · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
