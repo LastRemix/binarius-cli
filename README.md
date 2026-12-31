@@ -16,6 +16,37 @@ Two MIT clients for [Binarius Inferer](https://github.com/lastremix/binarius). `
 
 [Español](#español) · [English](#english)
 
+## Engine speed · Velocidad del motor · Qwen4-35B-A3B
+
+Mean of two runs per workload on one RTX 5090, 14 Dec 2026. Different model packages. Pre-release engine. Media de dos corridas por carga en una RTX 5090, 14/12/2026. Paquetes distintos. Motor previo al lanzamiento. [Compare runs · Comparar corridas](https://binarius.ai/benchmarks/)
+
+<details>
+<summary>Conversation / Conversación · 1200 tokens</summary>
+
+[![Conversation / Conversación · Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s](docs/assets/speed-0.svg)](https://binarius.ai/benchmarks/?workload=conv)
+
+Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
+
+</details>
+
+<details open>
+<summary>Structured output / Salida estructurada · 8192 tokens</summary>
+
+[![Structured output / Salida estructurada · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
+
+Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
+
+</details>
+
+<details>
+<summary>Prose / Prosa · 1200 tokens</summary>
+
+[![Prose / Prosa · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
+
+</details>
+
 ## Español
 
 Incluyo dos clientes MIT en C++17. `binarius` ejecuta el motor desde la terminal. `binarius-inferer` comprueba la cabecera de archivos GGUF o `.binarius` e inicia el servidor local. Probé los clientes de Windows x64 bajo Wine.
