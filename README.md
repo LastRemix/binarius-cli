@@ -16,6 +16,16 @@ Two MIT clients for [Binarius Inferer](https://github.com/lastremix/binarius). `
 
 [Español](#español) · [English](#english)
 
+## Linux x86-64 · Install / Instalación
+
+Run this command only if you accept the [binary agreement](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md). It installs the stable release of Inferer v1 and both clients together without `sudo`. Commands go in `~/.local/bin`. Model weights are excluded. You can also install the [MIT CLI](https://github.com/LastRemix/binarius-cli/releases/tag/v1) separately.
+
+Ejecutá esta orden solo si aceptás el [acuerdo binario](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md). Instala la versión estable de Inferer v1 junto con sus dos clientes sin usar `sudo`. Los comandos quedan en `~/.local/bin`. No incluye pesos. También podés instalar la [CLI MIT](https://github.com/LastRemix/binarius-cli/releases/tag/v1) por separado.
+
+```sh
+curl -fsSL https://binarius.ai/install.sh | sh
+```
+
 ## Engine speed · Velocidad del motor · Qwen4-35B-A3B
 
 <details open>
