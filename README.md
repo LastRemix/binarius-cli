@@ -47,11 +47,15 @@ curl -fsSL https://binarius.ai/install.sh | sh
 
 ## Compatible with your favourite harness / Compatible con tu herramienta favorita
 
-<img width="52" height="52" src="docs/assets/harness/hermes.png" alt="Hermes"> &nbsp; <img width="52" height="52" src="docs/assets/harness/t3.png" alt="T3 Code"> &nbsp; <img width="52" height="52" src="docs/assets/harness/orca.png" alt="Orca"> &nbsp; <img width="52" height="52" src="docs/assets/harness/rex.png" alt="Rex"> &nbsp; <img width="52" height="52" src="docs/assets/harness/opencode.png" alt="OpenCode"> &nbsp; <img width="52" height="52" src="docs/assets/harness/curl.svg" alt="cURL">
+<img width="84" height="84" src="docs/assets/harness/hermes.png" alt="Hermes"> &nbsp; <img width="52" height="52" src="docs/assets/harness/t3.png" alt="T3 Code"> &nbsp; <img width="52" height="52" src="docs/assets/harness/orca.png" alt="Orca"> &nbsp; <img width="52" height="52" src="docs/assets/harness/rex.png" alt="Rex"> &nbsp; <img width="52" height="52" src="docs/assets/harness/opencode.png" alt="OpenCode"> &nbsp; <img width="52" height="52" src="docs/assets/harness/curl.svg" alt="cURL">
 
-[Direct downloads / Descargas directas](https://binarius.ai/#getbin) · [Setup guides / Guías de configuración](https://binarius.ai/#harness)
+[Direct downloads / Descargas directas](https://binarius.ai/#getbin) · [Setup guides / Guías de configuración](https://binarius.ai/#harness) · [Press kit / Kit de prensa (ZIP)](https://binarius.ai/press/Binarius-press.zip)
 
 Try local chat / Probá el chat local · `local` · `http://127.0.0.1:8080/v1`
+
+For T3 Code and OpenCode, start the server with `--max-context 65536 --pending-timeout-ms 240000`. In Rex, the example creates a new session and keeps its output available.
+
+Para T3 Code y OpenCode, iniciá el servidor con `--max-context 65536 --pending-timeout-ms 240000`. En Rex, el ejemplo crea una sesión nueva y deja el resultado disponible.
 
 <details>
 <summary>Hermes Agent 1.0.6 · 65,536 tokens · --max-context 65536 · Try local chat / Probá el chat local</summary>
@@ -63,7 +67,7 @@ hermes chat --safe-mode --oneshot --provider custom --base-url http://127.0.0.1:
 </details>
 
 <details>
-<summary>T3 Code · OpenCode 2 · Settings → Providers → OpenCode · binarius/local · Setup guides / Guías de configuración</summary>
+<summary>T3 Code 0.1.18 · Settings → Providers → Add provider → OpenCode 2.7 · binarius/local · Setup guides / Guías de configuración</summary>
 
 ```sh
 test ! -e opencode.jsonc && test ! -e opencode.json && (set -C; printf '%s\n' '{"providers":{"binarius":{"name":"Binarius","package":"@opencode/ai/providers/openai-compatible","settings":{"baseURL":"http://127.0.0.1:8080/v1"},"models":{"local":{"name":"Binarius local"}}}}}' > opencode.json)
@@ -72,7 +76,7 @@ test ! -e opencode.jsonc && test ! -e opencode.json && (set -C; printf '%s\n' '{
 </details>
 
 <details>
-<summary>Orca · Terminal · Binarius CLI 1.1 · Setup guides / Guías de configuración</summary>
+<summary>Orca 1.4.329 (Stably) · Terminal · Binarius CLI 1.1 · Setup guides / Guías de configuración</summary>
 
 ```sh
 binarius run local "What is 19 times 17? Reply with only the number." --url http://127.0.0.1:8080
@@ -81,19 +85,19 @@ binarius run local "What is 19 times 17? Reply with only the number." --url http
 </details>
 
 <details>
-<summary>Rex (Superlogical) · Terminal · Binarius CLI 1.1 · Setup guides / Guías de configuración</summary>
+<summary>Rex 1.0.1 (Superlogical) · Linux · Binarius CLI 1.1 · Setup guides / Guías de configuración</summary>
 
 ```sh
-rex run --wait -- binarius run local "What is 19 times 17? Reply with only the number." --url http://127.0.0.1:8080
+session=$(rex new) && block=$(rex run -s "$session" --wait --keep-open --shell=none --env PATH -- binarius run local "What is 19 times 17? Reply with only the number." --url http://127.0.0.1:8080) && rex capture -s "$session" -b "$block" --trim --unwrap
 ```
 
 </details>
 
 <details>
-<summary>OpenCode 2 · binarius/local · Setup guides / Guías de configuración</summary>
+<summary>OpenCode 2.7 · binarius/local · Setup guides / Guías de configuración</summary>
 
 ```sh
-OPENCODE_CONFIG_CONTENT='{"providers":{"binarius":{"name":"Binarius","package":"@opencode/ai/providers/openai-compatible","settings":{"baseURL":"http://127.0.0.1:8080/v1"},"models":{"local":{"name":"Binarius local"}}}}}' opencode run -m binarius/local "What is 19 times 17?"
+OPENCODE_CONFIG_CONTENT='{"providers":{"binarius":{"name":"Binarius","package":"@opencode/ai/providers/openai-compatible","settings":{"baseURL":"http://127.0.0.1:8080/v1"},"models":{"local":{"name":"Binarius local"}}}}}' opencode run --standalone --title 'Local check' -m binarius/local "What is 19 times 17?"
 ```
 
 </details>
