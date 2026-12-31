@@ -8,7 +8,7 @@
   <a href="LICENSE"><img height="28" alt="License MIT" src="docs/assets/badge-mit.svg"></a>
 </p>
 
-<p align="center"><a href="https://github.com/LastRemix/binarius-cli"><strong>★ Star this CLI / Dejá una estrella</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Join Discord / Sumate a Discord</a></p>
+<p align="center"><a href="https://github.com/LastRemix/binarius-cli"><strong>★ Star this CLI / Dejá una estrella</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Join Discord / Sumate a Discord</a> &nbsp; · &nbsp; <a href="https://binarius.ai/docs/">Docs EN</a> / <a href="https://binarius.ai/docs/es/">ES</a></p>
 
 <p align="center">
 <a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
@@ -49,7 +49,7 @@ binarius help run
 ## [Engine usage plans / Planes de uso del motor](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Noncommercial personal, educational and research use. Businesses may evaluate the engine internally outside production, without providing services to third parties. Uso personal, educativo y de investigación sin fines comerciales. Las empresas pueden evaluarlo internamente sin usarlo en producción ni prestar servicios a terceros.
-- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Monthly contributions are voluntary. You keep the same permissions and features as Free. Technical support is not guaranteed. El aporte mensual es voluntario. Conservás los mismos permisos y funciones que en Free, sin garantía de soporte técnico.
+- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Monthly contributions are voluntary. You keep the same permissions and features as Free. Technical support is not guaranteed. El aporte mensual es voluntario. Conservás los mismos permisos y funciones que en Free, sin garantía de soporte técnico. Coming soon. We’ll offer a Discord role and early access to experimental builds in a private channel. Membership isn’t open yet. Próximamente. Vamos a ofrecer un rol en Discord y acceso anticipado a versiones experimentales en un canal privado. La inscripción todavía está cerrada.
 - **[ENTERPRISE · Contact us / Contactanos](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — A separate agreement is required before using the engine in commercial production or providing services to third parties. Necesitás un acuerdo previo y separado para usar el motor en producción comercial o prestar servicios a terceros.
 
 The standalone CLI remains MIT licensed. La CLI independiente conserva la licencia MIT.
