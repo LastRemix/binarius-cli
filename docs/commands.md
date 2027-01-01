@@ -65,9 +65,13 @@ binarius push demo ollama://owner/model:tag
 
 ### Infinity
 
+Infinity persigue un objetivo siguiendo un plan. Guarda el progreso para que puedas retomar la tarea donde la dejaste.
+
 [Plan, aprobación, reanudación y revisión](infinity.md#español). Requiere un servidor local ya activo. Las tareas se guardan en la carpeta que elegís, fuera de la base de alias.
 
 ### Autodestrucción
+
+Self Destruct permite elegir qué datos locales borrar según la aplicación. En esta CLI el alcance es fijo y el borrado es irreversible. Revisá los elementos afectados antes de confirmar.
 
 En la CLI 1.2, `binarius self-destruct --dry-run` muestra la base y la cantidad de alias sin borrarlos. Cerrá las otras terminales de chat y detené los servidores administrados con `binarius stop MODELO`. Ejecutá `binarius self-destruct` en una terminal y revisá la ruta. Escribí exactamente `ERASE` para confirmar. Otra respuesta cancela. El comando rechaza confirmaciones por tubería. Si usás `BINARIUS_HOME`, indicá una ruta absoluta.
 
@@ -101,15 +105,15 @@ Usá un modo por puerto. Los siguientes comandos son independientes. Sustituí a
 
 | Comando / Command | Español | English |
 |---|---|---|
-| `binarius flow hf://owner/repo/model.gguf` | Carga bajo demanda experimental, requiere un servidor con Flow. | Experimental on-demand loading requires a Flow-enabled server. |
-| `binarius looped glm-5090 1:3:2` | Ofrece también glm-5090-looped en un modelo compatible. | Also serves glm-5090-looped on compatible models. |
-| `binarius uncensor demo direction.bin` | Usa un archivo de dirección compatible. Alias abliterate. | Uses a compatible direction file. Alias abliterate. |
-| `binarius nitro qwen4 draft.gguf --nitro 4` | DFlash2 con borrador compatible. 0 automático, 1 a 7 con límite. Alias volt. | DFlash2 with a compatible draft. 0 for automatic, 1 to 7 for a cap. Alias volt. |
-| `binarius constellation constellation.json` | Inicia el coordinador distribuido. | Starts the distributed coordinator. |
-| `binarius ressonance ressonance.json` | Inicia el coordinador de servidores experimental. | Starts the experimental backend coordinator. |
-| `binarius remix "Hola" --route` | Selección automática. Sin --route usa remix. | Automatic routing. Omit --route to request remix. |
+| `binarius flow hf://owner/repo/model.gguf` | Experimental. Flow trae desde Hugging Face las partes del modelo que vas necesitando. El objetivo es empezar la inferencia local antes de que termine la descarga completa. | Experimental. Flow fetches weights from Hugging Face on demand so local inference can start before the entire model downloads. |
+| `binarius looped glm-5090 1:3:2` | Looped le da al modelo más pasadas para procesar la misma entrada. Reutiliza un bloque de capas sin agregar parámetros. Cada pasada lleva tiempo. | Give a model more passes to process the same input. Looped reuses a block of layers without adding parameters. Extra passes take time. |
+| `binarius uncensor demo direction.bin` | Uncensor busca reducir los rechazos durante la inferencia sin convertir el modelo ni reescribir sus pesos. Este modo experimental requiere un archivo de dirección compatible. Alias `abliterate`. | Reduce refusals during inference without converting the model or rewriting its weights. This experimental mode needs a compatible direction file. Alias `abliterate`. |
+| `binarius nitro qwen4 draft.gguf --nitro 4` | Nitro prioriza la velocidad al generar texto. Un modelo auxiliar propone varios tokens juntos para que el principal los compruebe. Compará la ganancia de velocidad con la precisión que necesitás. DFlash2, 0 auto, 1–7. Alias `volt`. | Prioritize speed when generating text. A compatible draft model proposes several tokens at once for the main model to check. Check the trade-off between speed and accuracy. DFlash2, 0 auto, 1–7. Alias `volt`. |
+| `binarius constellation constellation.json` | Constellation reparte un mismo modelo entre las GPU de distintas computadoras. Así podés ejecutar modelos que quizá no entren en un solo equipo. | Run one model across GPUs on different computers. Splitting the work lets you use models that may be too large for a single machine. |
+| `binarius ressonance ressonance.json` | Ressonance busca compartir inferencia entre personas combinando modelos y capacidad de GPU. Hoy el modo experimental coordina servidores configurados. La conexión entre pares por red local o Internet está prevista. | Share inference with other people by combining models and GPU capacity. The experimental version coordinates servers you configure. Local and internet peer-to-peer sharing is planned. |
+| `binarius remix "Hello"` | Remix combina varios modelos para que planifiquen, redacten y revisen una misma respuesta. Usá `--route` solo si querés que se elija un único modelo. | Bring several models together to plan, draft and review one answer. Use `--route` only when you want a single model to handle the request. |
 | `binarius native model.binarius` | Abre el modelo nativo en primer plano. | Serves a native model in the foreground. |
-| `binarius translate model.gguf` | Sirve GGUF directamente. | Serves GGUF directly. |
+| `binarius translate model.gguf` | Translate ejecuta modelos GGUF compatibles directamente en Binarius, sin convertir los archivos originales. La generación puede ser algo más lenta. | Run supported GGUF models directly in Binarius. Skip the conversion step and keep the original files, even if generation runs a little slower. |
 | `binarius perplexity model.binarius --text sample.txt` | Envía argumentos al ejecutable de evaluación. | Forwards arguments to the evaluation binary. |
 
 Los modos Looped y Uncensor desactivan la reutilización de prefijos. Para conversar usá el ID que devuelve el servidor con el sufijo `-looped` o `-abliterated` y su URL. El rango, la dirección y el borrador de Nitro deben ser compatibles con el modelo. Flow admite referencias fijadas a una revisión. Una caché vacía puede requerir tráfico de red y espacio de disco.
@@ -140,9 +144,13 @@ Aliases in `~/.binarius` or `BINARIUS_HOME` store file paths and settings, inclu
 
 ### Infinity
 
+Keep working toward a goal across sessions. Infinity follows a plan and saves progress so you can pick up where you left off.
+
 [Plan, approval, resume and review](infinity.md#english). Start a local server first. Tasks stay in your chosen directory, separate from the alias database.
 
 ### Self-destruct
+
+Self Destruct lets you choose which local data to erase in supported apps. This CLI has a fixed scope. Review it carefully before confirming irreversible deletion.
 
 In CLI 1.2, `binarius self-destruct --dry-run` shows the database path and alias count without erasing records. Close other chats and stop managed servers with `binarius stop MODEL`. Run `binarius self-destruct` in a terminal and review the path. Type exactly `ERASE` to confirm. Any other answer cancels. Piped confirmations are refused. Use an absolute path for `BINARIUS_HOME` if set.
 

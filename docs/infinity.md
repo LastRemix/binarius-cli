@@ -4,7 +4,7 @@
 
 ## Español
 
-Infinity prepara un plan para una tarea de texto y espera tu aprobación. El texto generado nunca se ejecuta.
+Infinity persigue un objetivo siguiendo un plan. Guarda el progreso para que puedas retomar la tarea donde la dejaste. En la vista previa 1.2 prepara un plan para una tarea de texto y espera tu aprobación. El texto generado nunca se ejecuta.
 
 **Terminal 1.** Con el alias `demo` ya registrado y un motor compatible, iniciá el servidor aparte. Dejalo abierto. El nombre que anuncia es `local`.
 
@@ -40,7 +40,7 @@ binarius infinity --resume --workdir ./producto-19-17
 
 ## English
 
-Infinity drafts a plan for a text task and waits for your approval. It never executes generated text.
+Keep working toward a goal across sessions. Infinity follows a plan and saves progress so you can pick up where you left off. The 1.2 preview drafts a plan for a text task and waits for your approval. It never executes generated text.
 
 **Terminal 1.** With the `demo` alias already registered and a compatible engine installed, start the server separately. Leave it running. It advertises the name `local`.
 
