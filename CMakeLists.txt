@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(BinariusCLI VERSION 1.1.0 LANGUAGES CXX)
+project(BinariusCLI VERSION 1.2.0 LANGUAGES CXX)
 if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
   if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "The Windows clients require x64.")
@@ -27,7 +27,7 @@ add_custom_target(cli-package ALL
     "${CMAKE_CURRENT_SOURCE_DIR}/binarius_cli" "$<TARGET_FILE_DIR:binarius>/binarius_cli"
   DEPENDS binarius VERBATIM)
 install(DIRECTORY binarius_cli DESTINATION bin FILES_MATCHING PATTERN "*.py")
-install(FILES docs/chat.md docs/registry.md docs/store.md docs/commands.md
+install(FILES docs/chat.md docs/registry.md docs/store.md docs/commands.md docs/infinity.md
         DESTINATION share/doc/binarius-cli/docs)
 install(TARGETS binarius binarius-inferer RUNTIME DESTINATION bin)
 install(FILES LICENSE README.md DESTINATION share/doc/binarius-cli)

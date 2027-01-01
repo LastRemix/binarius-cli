@@ -1,8 +1,10 @@
-# Binarius CLI 1.1 · Terminal
+# Binarius CLI 1.2 · Terminal
 
 [Español](#español) · [English](#english) · [Chat](chat.md) · [Modelfile](store.md) · [Transfer](registry.md)
 
 ## Español
+
+La clave de los coordinadores es local. Quien inicia el servicio la elige y la comparte solo con sus clientes de confianza. No es una suscripción. Por ejemplo, ejecutá `export BINARIUS_COORDINATOR_KEY="$(openssl rand -hex 32)"` una vez en Linux y arrancá los procesos desde ese mismo entorno. Si generás dos valores distintos la autenticación falla.
 
 Extraé el paquete completo. Dejá `binarius_cli/` junto a los dos ejecutables en `bin/`. Agregá ese directorio al PATH o usá `./bin/binarius` en Linux y `.\bin\binarius.exe` en PowerShell. Los subcomandos usan Python 3.10 o posterior con SQLite. Si hace falta, seleccioná la ruta absoluta del intérprete con `BINARIUS_PYTHON`. El modo directo con archivo y `binarius-inferer` siguen siendo nativos.
 
@@ -61,6 +63,16 @@ binarius push demo hf://owner/repo@main/model.gguf
 binarius push demo ollama://owner/model:tag
 ```
 
+### Infinity
+
+[Plan, aprobación, reanudación y revisión](infinity.md#español). Requiere un servidor local ya activo. Las tareas se guardan en la carpeta que elegís, fuera de la base de alias.
+
+### Autodestrucción
+
+En la CLI 1.2, `binarius self-destruct --dry-run` muestra la base y la cantidad de alias sin borrarlos. Cerrá las otras terminales de chat y detené los servidores administrados con `binarius stop MODELO`. Ejecutá `binarius self-destruct` en una terminal y revisá la ruta. Escribí exactamente `ERASE` para confirmar. Otra respuesta cancela. El comando rechaza confirmaciones por tubería. Si usás `BINARIUS_HOME`, indicá una ruta absoluta.
+
+Se eliminan en una transacción todos los alias de esa base, incluidos ajustes, instrucciones y conversaciones guardadas con ellos. La CLI no ofrece deshacer. Conserva los pesos, descargas, archivos exportados, credenciales, historial de tu shell y datos de otras aplicaciones. No garantiza eliminación física ni borra copias de respaldo. Ante un error, repetí la vista previa. Si cambió la base, revisala de nuevo antes de confirmar.
+
 ### Descargar y convertir
 
 ```sh
@@ -100,11 +112,15 @@ Usá un modo por puerto. Los siguientes comandos son independientes. Sustituí a
 | `binarius translate model.gguf` | Sirve GGUF directamente. | Serves GGUF directly. |
 | `binarius perplexity model.binarius --text sample.txt` | Envía argumentos al ejecutable de evaluación. | Forwards arguments to the evaluation binary. |
 
+Los modos Looped y Uncensor desactivan la reutilización de prefijos. Para conversar usá el ID que devuelve el servidor con el sufijo `-looped` o `-abliterated` y su URL. El rango, la dirección y el borrador de Nitro deben ser compatibles con el modelo. Flow admite referencias fijadas a una revisión. Una caché vacía puede requerir tráfico de red y espacio de disco.
+
 Para los [coordinadores en Linux](https://github.com/LastRemix/binarius/blob/main/docs/coordinators.es.md) y Remix, definí `BINARIUS_COORDINATOR_KEY` en el entorno. Remix usa `http://127.0.0.1:8181` salvo que elijas otro puerto con `--url`. Solo admite la dirección 127.0.0.1. Los coordinadores y comandos directos se controlan en su propia terminal.
 
 `binarius help run` explica una orden. `binarius completion bash` imprime el guion para completar los nombres principales. También acepta zsh, fish y powershell.
 
 ## English
+
+The coordinator key is a local secret chosen by the operator and shared only with trusted clients. No subscription is needed. For example, run `export BINARIUS_COORDINATOR_KEY="$(openssl rand -hex 32)"` once on Linux and launch both processes from that environment. Generating separate values breaks authentication.
 
 Extract the entire archive. Keep the `binarius_cli/` directory next to the two executables in `bin/`. Put that directory on PATH or run `./bin/binarius` on Linux and `.\bin\binarius.exe` in PowerShell. Subcommands use Python 3.10+ with SQLite. Set `BINARIUS_PYTHON` to the absolute interpreter path to select it. Direct file invocation and `binarius-inferer` remain native. Install a compatible engine next to the clients for local generation or connect to a running server. The CLI package excludes weights, the engine and the converter.
 
@@ -122,6 +138,16 @@ Aliases in `~/.binarius` or `BINARIUS_HOME` store file paths and settings, inclu
 
 **Push transfers weights.** A file destination creates a new copy. Remote destinations can update remote content and require account access. The one-argument form `push owner/model:tag` publishes that alias to Ollama via the local service. Hub repositories must already exist. Only single-file weights are supported. History and Modelfiles stay local.
 
+### Infinity
+
+[Plan, approval, resume and review](infinity.md#english). Start a local server first. Tasks stay in your chosen directory, separate from the alias database.
+
+### Self-destruct
+
+In CLI 1.2, `binarius self-destruct --dry-run` shows the database path and alias count without erasing records. Close other chats and stop managed servers with `binarius stop MODEL`. Run `binarius self-destruct` in a terminal and review the path. Type exactly `ERASE` to confirm. Any other answer cancels. Piped confirmations are refused. Use an absolute path for `BINARIUS_HOME` if set.
+
+One transaction removes every alias in that database, including settings, instructions and chats saved with those aliases. The CLI has no undo. It keeps weights, downloads, exports, credentials, shell history and other apps' data. It does not guarantee physical erasure or delete backups. After an error, preview again. If the registry changed, review it again before confirming.
+
 ### Download and convert
 
 Use [fetch or pull --convert](#descargar-y-convertir) to download GGUF and convert it in one command. Both check for the optional compatible `binarius-convert` companion before downloading. Choose a new destination and reserve space for source and output. On failure the source remains available for a local retry. Use `convert` with `--plan` to plan or `--verify` to check an existing output. Use plain `pull` for native models.
@@ -129,6 +155,8 @@ Use [fetch or pull --convert](#descargar-y-convertir) to download GGUF and conve
 ### Servers and modes
 
 `run` reuses a managed server advertising the requested ID or starts one for the chat and closes it on exit. Keep a server running in another terminal with `serve` or `start`. Without a model argument, set `BINARIUS_MODEL` or register exactly one alias. The default address is 127.0.0.1 on port 8080. `ps` lists ready managed servers. `stop` asks the owner to stop the entire server including variants. External servers are unaffected.
+
+Looped and Uncensor disable prefix reuse. For chat use the server URL and the returned ID ending in `-looped` or `-abliterated`. Layer ranges, directions and Nitro drafts require compatible models. Flow supports pinned revisions. An empty cache can require network traffic and disk space.
 
 Pick one [mode per port](#servidores-y-modos) and replace sample paths with compatible files. Availability depends on the server build. For [Linux coordinators](https://github.com/LastRemix/binarius/blob/main/docs/coordinators.md) and Remix, set `BINARIUS_COORDINATOR_KEY` in the environment. Remix defaults to `http://127.0.0.1:8181`. Use `--url` to change the port on 127.0.0.1 only. Manage coordinators and direct commands from their own terminals.
 

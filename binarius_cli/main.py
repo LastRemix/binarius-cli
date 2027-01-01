@@ -202,6 +202,8 @@ def show(entry, key):
 
 def serve_args(args, entry):
     name = args.model_id or entry["name"]
+    if not name.strip():
+        raise ValueError("Provide a non-empty --model-id")
     argv = [
         tool("serve"),
         entry["path"],
@@ -212,12 +214,17 @@ def serve_args(args, entry):
         "--model-id",
         name,
     ]
+    if args.cmd in ("looped", "uncensor", "abliterate"):
+        argv.append("--no-prefix-reuse")
     if args.cmd == "looped":
         if not re.fullmatch(r"\d+:\d+:[1-9]\d*", args.range):
             raise ValueError("Expected FIRST:LAST:TURNS")
         argv.extend(["--looped", args.range])
     if args.cmd in ("uncensor", "abliterate", "nitro", "volt"):
-        path = str(Path(args.file).resolve(strict=True))
+        aux = Path(args.file).resolve(strict=True)
+        if not aux.is_file():
+            raise ValueError("Expected a regular direction or draft file")
+        path = str(aux)
         if args.cmd in ("nitro", "volt"):
             argv.extend(
                 [
@@ -240,6 +247,7 @@ def serve(args, store, root):
     if args.cmd == "flow":
         if not args.model.startswith("hf://"):
             raise ValueError("Flow requires an hf:// source")
+        registry._hf_ref(args.model)
         entry = dict(name=slug(args.model), path=args.model)
     else:
         if not args.model:
@@ -258,10 +266,11 @@ def interact(args, store, root):
     options = {}
     local = None
     url = args.url
-    model = args.model
     if args.cmd == "remix":
         model = "remix-route" if args.route else "remix"
         url = url or "http://127.0.0.1:8181"
+    else:
+        model = args.model
     if not url:
         if any(item["name"] == model for item in store.list()) or Path(model).is_file():
             local = resolve(store, model)
@@ -351,6 +360,11 @@ def parser():
     add("completion", "Generate shell completions").add_argument(
         "shell", choices=["bash", "zsh", "fish", "powershell"]
     )
+    from . import infinity
+    infinity.configure(add("infinity", "Plan, approve, resume and review a local text task"))
+    wipe = add("self-destruct", "Erase all CLI aliases and saved chats. Keeps model files.")
+    wipe.allow_abbrev = False
+    wipe.add_argument("--dry-run", action="store_true", help="Preview only. No confirmation or deletion.")
     add("catalog", "List pinned LastRemix models")
     add("list", "List local aliases", ["ls"])
     add("ps", "List ready servers owned by this client")
@@ -424,7 +438,8 @@ def main():
     p, choices = parser()
     args = p.parse_args()
     c = args.cmd
-    root = Path(os.getenv("BINARIUS_HOME", Path.home() / ".binarius")).expanduser().absolute()
+    configured = os.getenv("BINARIUS_HOME")
+    root = Path(configured).expanduser().absolute() if configured else Path.home() / ".binarius"
     store = Store(root)
     if c in (None, "help"):
         if c and args.topic:
@@ -433,6 +448,16 @@ def main():
             choices[args.topic].print_help()
         else:
             p.print_help()
+    elif c == "infinity":
+        from .infinity import run
+        return run(args)
+    elif c == "self-destruct":
+        if "BINARIUS_HOME" in os.environ and (
+            not os.environ["BINARIUS_HOME"] or not Path(os.environ["BINARIUS_HOME"]).expanduser().is_absolute()
+        ):
+            raise ValueError("Use an absolute BINARIUS_HOME for self-destruct")
+        from .wipe import wipe_aliases
+        wipe_aliases(store, dry_run=args.dry_run)
     elif c == "completion":
         names = " ".join(choices)
         print(
@@ -479,9 +504,17 @@ def main():
     elif c in ("run", "remix"):
         return interact(args, store, root)
     elif c in ("constellation", "ressonance"):
-        if not os.getenv("BINARIUS_COORDINATOR_KEY"):
+        if not os.getenv("BINARIUS_COORDINATOR_KEY", "").strip():
             raise ValueError("Set BINARIUS_COORDINATOR_KEY in the environment")
-        return subprocess.call([tool("serve"), "--" + c, str(args.config.resolve(strict=True))])
+        config = args.config.resolve(strict=True)
+        if not config.is_file():
+            raise ValueError("Expected a regular coordinator configuration file")
+        try:
+            with config.open(encoding="utf-8-sig") as stream:
+                json.load(stream)
+        except (ValueError, RecursionError):
+            raise ValueError("Invalid coordinator JSON configuration") from None
+        return subprocess.call([tool("serve"), "--" + c, str(config)])
     elif c in ("native", "translate", "convert", "perplexity"):
         return subprocess.call(
             ([tool("perplexity")] if c == "perplexity" else [tool("inferer"), c]) + args.arguments

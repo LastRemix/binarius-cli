@@ -27,10 +27,12 @@ class Commands(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout.decode("utf-8")
 
-            self.assertIn("1.1.0", run("-v"))
+            self.assertIn("1.2.0", run("-v"))
             names = set(run("completion", "bash").split("'")[1].split())
             self.assertTrue(
                 {
+                    "infinity",
+                    "self-destruct",
                     "flow",
                     "remix",
                     "looped",
@@ -58,6 +60,8 @@ class Commands(unittest.TestCase):
             model.write_bytes(b"GGUF")
             run("pull", str(model), "--as", "demo")
             self.assertEqual(Path(json.loads(run("show", "demo"))["path"]), model.resolve())
+            self.assertIn("demo", run("ls"))
+            self.assertIn("1 alias", run("self-destruct", "--dry-run"))
             self.assertIn("demo", run("ls"))
             run("rm", "demo")
 

@@ -31,11 +31,13 @@ Two MIT clients for [Binarius Inferer](https://github.com/lastremix/binarius). `
 
 [Español](#español) · [English](#english)
 
-## CLI 1.1 · [Commands / Comandos](docs/commands.md)
+## CLI 1.2 preview · [Commands / Comandos](docs/commands.md)
 
-Download the **complete CLI archive** from [v1.1.0](https://binarius.ai/#getbin). Keep `bin/binarius_cli/` with the executables. The new commands need Python 3.10+ with SQLite. Install `huggingface_hub` in a virtual environment for the Hub catalog. Point `BINARIUS_PYTHON` to its interpreter. Local chat also requires a compatible server binary.
+[Linux x86-64](https://github.com/LastRemix/binarius-cli/releases/download/v1.2.0-preview.1/binarius-cli-v1.2.0-linux-x86_64.tar.gz) · [Windows x64](https://github.com/LastRemix/binarius-cli/releases/download/v1.2.0-preview.1/binarius-cli-v1.2.0-windows-x64.zip) · [SHA-256](https://github.com/LastRemix/binarius-cli/releases/download/v1.2.0-preview.1/CLI-SHA256SUMS)
 
-Descargá el **paquete completo** de [v1.1.0](https://binarius.ai/#getbin). Conservá `bin/binarius_cli/` junto a los ejecutables. Los comandos nuevos usan Python 3.10+ con SQLite. Para el catálogo del Hub instalá `huggingface_hub` en un entorno virtual y apuntá `BINARIUS_PYTHON` a su intérprete. El chat local también necesita el servidor compatible.
+Download the **complete CLI archive** from the [1.2 preview](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) or [stable 1.1](https://binarius.ai/#getbin). Extract into separate folders. We tested the Windows preview under Wine. Native Windows testing is pending. Keep `bin/binarius_cli/` with the executables. The new commands need Python 3.10+ with SQLite. Install `huggingface_hub` in a virtual environment for the Hub catalog. Point `BINARIUS_PYTHON` to its interpreter. Local chat also requires a compatible server binary.
+
+Descargá el **paquete completo** de la [vista previa 1.2](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) o la [versión estable 1.1](https://binarius.ai/#getbin). Usá carpetas separadas. Probamos la vista previa para Windows con Wine. Falta probarla en Windows nativo. Conservá `bin/binarius_cli/` junto a los ejecutables. Los comandos nuevos usan Python 3.10+ con SQLite. Para el catálogo del Hub instalá `huggingface_hub` en un entorno virtual y apuntá `BINARIUS_PYTHON` a su intérprete. El chat local también necesita el servidor compatible.
 
 ```sh
 binarius catalog
@@ -56,9 +58,9 @@ The standalone CLI remains MIT licensed. La CLI independiente conserva la licenc
 
 ## Linux x86-64 · Install / Instalación
 
-**Inferer v1.** The engine installer targets the original bundle. Download it directly from binarius.ai. For the new commands use the CLI 1.1 archive above.
+**Inferer v1.** The engine installer targets the original bundle. Download it directly from binarius.ai. Use the separate CLI 1.2 preview for Infinity and self-destruct.
 
-El instalador del motor apunta al paquete original. Descargalo directamente desde binarius.ai. Para los comandos nuevos usá el paquete de CLI 1.1 de arriba.
+El instalador del motor apunta al paquete original. Descargalo directamente desde binarius.ai. Para Infinity y self-destruct usá la vista previa independiente de la CLI 1.2.
 
 Run this command only if you accept the [binary agreement](https://binarius.ai/downloads/v1/BINARY-LICENSE.md). It installs the stable release of Inferer v1 and both clients together without `sudo`. Commands go in `~/.local/bin`. Model weights are excluded. You can also install the [MIT CLI](https://binarius.ai/#getbin) separately.
 
@@ -276,9 +278,11 @@ Definí `BINARIUS_COORDINATOR_KEY` en el entorno para Remix y los coordinadores 
 
 ### Infinity
 
-Desktop preview. Start a task in chat, follow its plan and review the result. Resume where you left off.
+[Infinity for the CLI](docs/infinity.md#english) · 1.2 preview. Review a local text plan before approving it. Resume interrupted work with the same task directory. The 1.1 downloads above lack Infinity and self-destruct.
 
-Adelanto de Desktop. Iniciá una tarea desde el chat, seguí el plan, revisá el resultado y retomá el trabajo.
+[Infinity para la CLI](docs/infinity.md#español) · Adelanto de 1.2. Revisá el plan de texto local antes de aprobarlo. Retomá una tarea interrumpida desde su carpeta. Las descargas 1.1 de arriba todavía no incluyen Infinity ni self-destruct.
+
+`binarius infinity local "19 × 17?" --workdir ./task`
 
 ### Looped
 

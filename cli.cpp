@@ -133,7 +133,7 @@ void append_argument(std::wstring& line, std::wstring_view value) {
 #ifndef MODE_LAUNCHER
 bool is_command(View arg) {
     constexpr View names[] = {
-        CLI_TEXT("run"), CLI_TEXT("show"), CLI_TEXT("create"), CLI_TEXT("stop"),
+        CLI_TEXT("infinity"), CLI_TEXT("self-destruct"), CLI_TEXT("run"), CLI_TEXT("show"), CLI_TEXT("create"), CLI_TEXT("stop"),
         CLI_TEXT("serve"), CLI_TEXT("start"), CLI_TEXT("ps"), CLI_TEXT("pull"),
         CLI_TEXT("push"), CLI_TEXT("rm"), CLI_TEXT("cp"), CLI_TEXT("list"), CLI_TEXT("ls"),
         CLI_TEXT("catalog"), CLI_TEXT("fetch"), CLI_TEXT("completion"), CLI_TEXT("help"),

@@ -71,6 +71,46 @@ class Console(unittest.TestCase):
         path.write_text(body)
         path.chmod(0o700)
 
+    def test_remix_from_command_line(self):
+        import secrets
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+
+        self.env.pop("BINARIUS_COORDINATOR_KEY", None)
+        self.assertIn("BINARIUS_COORDINATOR_KEY", self.call("remix", "Hi", code=2))
+        token = secrets.token_hex(32)
+        self.env["BINARIUS_COORDINATOR_KEY"] = token
+        seen = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                auth = self.headers.get("Authorization") == "Bearer " + token
+                seen.append((self.path, auth, body["model"], body["messages"][-1]["content"]))
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.end_headers()
+                self.wfile.write(b'data: {"choices":[{"delta":{"content":"323"}}]}\n\ndata: [DONE]\n\n')
+
+            def log_message(self, *args):
+                pass
+
+        with HTTPServer(("127.0.0.1", 0), Handler) as server:
+            url = f"http://127.0.0.1:{server.server_port}"
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                for args in ([], ["--route"]):
+                    out = self.call("remix", "Hello", *args, "--url", url)
+                    self.assertEqual(out.strip(), "323")
+            finally:
+                server.shutdown()
+                thread.join(3)
+        self.assertEqual(seen, [
+            ("/v1/chat/completions", True, "remix", "Hello"),
+            ("/v1/chat/completions", True, "remix-route", "Hello"),
+        ])
+
     def test_management(self):
         self.call("pull", self.model, "--as", "one")
         self.call("cp", "one", "two")

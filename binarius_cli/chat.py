@@ -109,7 +109,7 @@ class _NoRedirect(request.HTTPRedirectHandler):
         return None
 
 
-def _turn(endpoint, model, prompt, history, options, system, key):
+def _turn(endpoint, model, prompt, history, options, system, key, *, local=False, emit=True):
     user = {"role": "user", "content": prompt}
     messages = [{"role": "system", "content": system}] if system else []
     messages.extend(history)
@@ -129,10 +129,12 @@ def _turn(endpoint, model, prompt, history, options, system, key):
         send = request.urlopen
         if key:
             req.add_unredirected_header("Authorization", "Bearer " + key)
+        if key or local:
             send = request.build_opener(request.ProxyHandler({}), _NoRedirect()).open
         with send(req, timeout=120) as response:
             for text in _stream(response):
-                print(text, end="", flush=True)
+                if emit:
+                    print(text, end="", flush=True)
                 answer.append(text)
     except HTTPError as exc:
         exc.close()
@@ -143,7 +145,7 @@ def _turn(endpoint, model, prompt, history, options, system, key):
         raise RuntimeError("Invalid chat stream or encoding.") from None
     if not answer:
         raise RuntimeError("Chat completed without text.")
-    if not answer[-1].endswith("\n"):
+    if emit and not answer[-1].endswith("\n"):
         print(flush=True)
     history.extend((user, {"role": "assistant", "content": "".join(answer)}))
 
@@ -270,7 +272,7 @@ def chat(
         if urlsplit(endpoint).hostname != "127.0.0.1":
             raise ValueError("Remix requires an explicit 127.0.0.1 endpoint")
         key = os.getenv("BINARIUS_COORDINATOR_KEY")
-        if not key or not key.isascii() or not key.isprintable():
+        if not key or not key.strip() or not key.isascii() or not key.isprintable():
             raise ValueError("Set BINARIUS_COORDINATOR_KEY in the environment")
     if not isinstance(model, str) or not model.strip():
         raise ValueError("Expected a model ID.")
